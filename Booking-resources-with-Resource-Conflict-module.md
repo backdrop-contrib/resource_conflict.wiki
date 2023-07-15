@@ -22,12 +22,12 @@ Now we need to add the Rules behaviors to limit the result set based on the Reso
 1. Click the Components tab on the top right, and create a new Component
 2. For "condition plugin", select "Rule". This means we're creating a little mini rule. The difference is that a Rules Component Rule doesn't get triggered by an event. In our case we will manually invoke it, passing in any variables manually that an event normally would pass automatically.
 3. We need to define parameters for this Rule Component, similar to how you'd define parameters to a function in PHP. Create two parameters:
-  1. Data Type: "node", Label: "Unsaved Reservation", Machine Name: "unsaved_reservation"
-  2. Data Type: "node", Label: "Conflicting Reservation", Machine Name: "conflicting_reservation"
+  a. Data Type: "node", Label: "Unsaved Reservation", Machine Name: "unsaved_reservation"
+  b. Data Type: "node", Label: "Conflicting Reservation", Machine Name: "conflicting_reservation"
 4. Now we need to add three conditions to this Rule Component. Two will be essentially "loading" the entity reference field data into Rules, and then the third will compare the two values to make sure they are equal:
-  1. **Entity has Field**, select "unsaved-reservation" as the data selector. Select the resource entity reference field for the field dropdown.
-  2. **Entity has Field**, select "conflicting-reservation" as the data selector. Select the resource entity reference field for the field dropdown.
-  3. **Data Comparison**, select "unsaved-reservation:field-resource" as the data selector. Your exact field label may differ here. Then on the next screen, keep the operator at "equals". For the second data comparison, fill in "conflicting-reservation:field-resource" (try switching to the data selector if you need help filling in the appropriate value here).
+  a. **Entity has Field**, select "unsaved-reservation" as the data selector. Select the resource entity reference field for the field dropdown.
+  b. **Entity has Field**, select "conflicting-reservation" as the data selector. Select the resource entity reference field for the field dropdown.
+  c. **Data Comparison**, select "unsaved-reservation:field-resource" as the data selector. Your exact field label may differ here. Then on the next screen, keep the operator at "equals". For the second data comparison, fill in "conflicting-reservation:field-resource" (try switching to the data selector if you need help filling in the appropriate value here).
 5. Now add an action "Set a form validation error". This action will execute for each conflicting reservation that has the same Resource value, adding a message to the node submission form and preventing the form from submitting. Type in something like: "Conflict with existing reservation: [conflicting-reservation:title]".
 
 Now that the rule component is created, you need to go back to the original rule you created.
